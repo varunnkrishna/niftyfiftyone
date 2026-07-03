@@ -1,0 +1,14 @@
+---
+import type { Sign } from '../lib/sign';
+import { signCardClass } from '../lib/sign';
+
+interface Props {
+	sign: Sign;
+}
+
+const { sign } = Astro.props;
+---
+
+<div class={`rounded-lg p-5 ${signCardClass(sign)}`}>
+	<slot />
+</div>

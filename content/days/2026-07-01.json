@@ -1,0 +1,93 @@
+{
+  "date": "2026-07-01",
+  "marketOpen": true,
+
+  "nifty": {
+    "close": 23995,
+    "changePct": -0.6,
+    "changePts": -142,
+    "prevClose": 24137,
+    "open": 24190,
+    "dayHigh": 24215,
+    "dayHighTime": "10:02",
+    "dayLow": 23980,
+    "closeTime": "15:30",
+    "intraday": [
+      { "t": "09:15", "p": 24190 },
+      { "t": "09:45", "p": 24205 },
+      { "t": "10:02", "p": 24215 },
+      { "t": "10:30", "p": 24190 },
+      { "t": "11:00", "p": 24150 },
+      { "t": "11:30", "p": 24120 },
+      { "t": "12:00", "p": 24100 },
+      { "t": "12:30", "p": 24080 },
+      { "t": "13:00", "p": 24060 },
+      { "t": "13:30", "p": 24040 },
+      { "t": "14:00", "p": 24010 },
+      { "t": "14:30", "p": 23980 },
+      { "t": "15:00", "p": 23985 },
+      { "t": "15:30", "p": 23995 }
+    ]
+  },
+
+  "oneLiner": "A gap-up faded all day into a red close — a classic expiry-week trap.",
+
+  "fever": {
+    "vix": 14.2,
+    "vixChangePct": 8,
+    "level": "Warm",
+    "trend": "rising",
+    "note": "Nerves ticking up — options are getting pricier."
+  },
+
+  "flows": {
+    "fii": -2340,
+    "dii": 1890,
+    "net": -450,
+    "line": "Foreign investors pulled harder — that's your down day.",
+    "extra": "FIIs also added short futures"
+  },
+
+  "usMarket": {
+    "dow": -0.4,
+    "nasdaq": -0.7,
+    "sp500": -0.5,
+    "line": "Wall Street closed lower on Fed comments, so India opened cautious."
+  },
+
+  "news": [
+    {
+      "title": "Fed signals rates stay higher for longer",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/markets/",
+      "impact": "down",
+      "tag": "markets"
+    },
+    {
+      "title": "Reliance Q1 profit misses estimates",
+      "source": "Moneycontrol",
+      "url": "https://www.moneycontrol.com/",
+      "impact": "down",
+      "tag": "heavyweight"
+    },
+    {
+      "title": "Crude jumps 3% on supply worries",
+      "source": "Livemint",
+      "url": "https://www.livemint.com/market",
+      "impact": "up",
+      "tag": "watch"
+    }
+  ],
+
+  "yourTake": {
+    "body": "A gap-up isn't a green light. Buyers chased the open, then watched it fade all day into expiry week — a classic trap.",
+    "takeaway": "wait for the opening range to hold before you trust the direction.",
+    "explainer": "New here? Opening range = where the index trades in the first 15 minutes. Expiry week = the week monthly options contracts settle."
+  },
+
+  "deskNote": "Weekly expiry is tomorrow. Option prices lose value fast on expiry day (time decay) — a common surprise for beginners.",
+
+  "closedInfo": null,
+
+  "community": { "enabled": false }
+}

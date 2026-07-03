@@ -1,0 +1,46 @@
+---
+import type { Day } from '../../content/schema';
+import Header from './blocks/Header.astro';
+import OneLiner from './blocks/OneLiner.astro';
+import NiftyChart from './blocks/NiftyChart.astro';
+import MarketFever from './blocks/MarketFever.astro';
+import MoneyFlow from './blocks/MoneyFlow.astro';
+import UsMarket from './blocks/UsMarket.astro';
+import News from './blocks/News.astro';
+import YourTake from './blocks/YourTake.astro';
+import DeskNote from './blocks/DeskNote.astro';
+import Community from './blocks/Community.astro';
+import Footer from './blocks/Footer.astro';
+import { signOf } from '../lib/sign';
+
+interface Props {
+	day: Day;
+}
+
+const { day } = Astro.props;
+const overallSign = day.nifty ? signOf(day.nifty.changePct) : 'neutral';
+
+// Desktop pairs each row only when both blocks have data, so a single
+// missing block falls back to full width instead of leaving a dead gap.
+const feverFlowsPaired = Boolean(day.fever) && Boolean(day.flows);
+const usNewsPaired = Boolean(day.usMarket) && day.news.length > 0;
+const pairedGridClass = 'lg:grid lg:grid-cols-2 lg:gap-x-8 lg:divide-x lg:divide-divider';
+---
+
+<div class="flex flex-col">
+	<Header nifty={day.nifty} date={day.date} />
+	<OneLiner oneLiner={day.oneLiner} />
+	<NiftyChart nifty={day.nifty} />
+	<div class={feverFlowsPaired ? pairedGridClass : ''}>
+		<MarketFever fever={day.fever} />
+		<MoneyFlow flows={day.flows} />
+	</div>
+	<div class={usNewsPaired ? pairedGridClass : ''}>
+		<UsMarket usMarket={day.usMarket} />
+		<News news={day.news} />
+	</div>
+	<YourTake yourTake={day.yourTake} sign={overallSign} />
+	<DeskNote deskNote={day.deskNote} />
+	<Community community={day.community} />
+	<Footer />
+</div>

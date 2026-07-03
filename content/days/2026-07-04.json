@@ -1,0 +1,23 @@
+{
+  "date": "2026-07-04",
+  "marketOpen": false,
+
+  "nifty": null,
+  "oneLiner": null,
+  "fever": null,
+  "flows": null,
+  "usMarket": null,
+  "news": [],
+  "yourTake": null,
+  "deskNote": null,
+
+  "closedInfo": {
+    "reason": "Muharram — NSE & BSE holiday",
+    "lastCloseDate": "2026-07-03",
+    "lastClose": 24310,
+    "lastCloseChangePct": 0.4,
+    "resumesText": "tomorrow, 9:15am IST"
+  },
+
+  "community": { "enabled": false }
+}

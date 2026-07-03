@@ -1,0 +1,52 @@
+{
+  "date": "2026-07-03",
+  "marketOpen": true,
+
+  "nifty": {
+    "close": 24310,
+    "changePct": 0.4,
+    "changePts": 97,
+    "prevClose": 24213,
+    "open": 24230,
+    "dayHigh": 24345,
+    "dayHighTime": "13:15",
+    "dayLow": 24190,
+    "closeTime": "15:30",
+    "intraday": [
+      { "t": "09:15", "p": 24230 },
+      { "t": "09:45", "p": 24190 },
+      { "t": "10:15", "p": 24210 },
+      { "t": "10:45", "p": 24250 },
+      { "t": "11:15", "p": 24270 },
+      { "t": "11:45", "p": 24290 },
+      { "t": "12:15", "p": 24310 },
+      { "t": "12:45", "p": 24330 },
+      { "t": "13:15", "p": 24345 },
+      { "t": "13:45", "p": 24325 },
+      { "t": "14:15", "p": 24300 },
+      { "t": "14:45", "p": 24290 },
+      { "t": "15:00", "p": 24300 },
+      { "t": "15:30", "p": 24310 }
+    ]
+  },
+
+  "oneLiner": "A quiet grind higher — no fireworks, just a slow steady climb.",
+
+  "fever": null,
+  "flows": null,
+  "usMarket": null,
+
+  "news": [],
+
+  "yourTake": {
+    "body": "Not every green day needs a story. Sometimes the market just drifts up on light volumes with no single headline behind it.",
+    "takeaway": "a calm day is still a data point — don't read too much into the absence of noise.",
+    "explainer": null
+  },
+
+  "deskNote": null,
+
+  "closedInfo": null,
+
+  "community": { "enabled": false }
+}

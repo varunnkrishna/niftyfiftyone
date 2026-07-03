@@ -1,0 +1,27 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	canonical?: string;
+}
+
+const { title = 'niftyfiftyone.com', canonical } = Astro.props;
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		{canonical && <link rel="canonical" href={canonical} />}
+		<title>{title}</title>
+	</head>
+	<body class="bg-background text-primary font-sans min-h-screen">
+		<main class="mx-auto max-w-2xl lg:max-w-5xl px-4 py-6">
+			<slot />
+		</main>
+	</body>
+</html>

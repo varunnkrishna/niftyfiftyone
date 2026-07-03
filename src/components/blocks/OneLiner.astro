@@ -1,0 +1,15 @@
+---
+import type { Day } from '../../../content/schema';
+
+interface Props {
+	oneLiner: Day['oneLiner'];
+}
+
+const { oneLiner } = Astro.props;
+---
+
+{oneLiner && (
+	<p class="border-b border-divider py-6 font-serif text-xl leading-snug text-primary">
+		{oneLiner}
+	</p>
+)}

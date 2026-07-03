@@ -1,0 +1,54 @@
+---
+import type { Day } from '../../../content/schema';
+import { signOf, signTextClass } from '../../lib/sign';
+import { formatCrores, actionWord, actionGerund } from '../../lib/format';
+
+interface Props {
+	flows: Day['flows'];
+}
+
+const { flows } = Astro.props;
+
+const fiiSign = flows ? signOf(flows.fii) : 'neutral';
+const diiSign = flows ? signOf(flows.dii) : 'neutral';
+const netSign = flows ? signOf(flows.net) : 'neutral';
+const maxAbs = flows ? Math.max(Math.abs(flows.fii), Math.abs(flows.dii)) || 1 : 1;
+const fiiWidth = flows ? (Math.abs(flows.fii) / maxAbs) * 100 : 0;
+const diiWidth = flows ? (Math.abs(flows.dii) / maxAbs) * 100 : 0;
+const driverIsForeign = flows ? Math.abs(flows.fii) >= Math.abs(flows.dii) : true;
+const driverSign = driverIsForeign ? fiiSign : diiSign;
+const driverTag = `${driverIsForeign ? 'Foreign' : 'Domestic'} ${actionGerund(driverSign)} drove it`;
+---
+
+{flows && (
+	<section class="border-b border-divider py-6">
+		<div class="flex items-center justify-between gap-2">
+			<p class="text-xs uppercase tracking-wide text-muted">Who&rsquo;s buying today — foreign vs local</p>
+			<span class="whitespace-nowrap rounded-full bg-divider/60 px-2 py-0.5 text-[10px] uppercase tracking-wide text-muted">{driverTag}</span>
+		</div>
+		<div class="mt-4 space-y-3">
+			<div>
+				<div class="flex justify-between text-xs text-muted">
+					<span>Foreign money flow (FII)</span>
+					<span class={`font-medium ${signTextClass(fiiSign)}`}>{formatCrores(flows.fii)} {actionWord(fiiSign)}</span>
+				</div>
+				<div class="mt-1 h-2 rounded-full bg-divider">
+					<div class={`h-2 rounded-full ${fiiSign === 'negative' ? 'bg-negative' : 'bg-positive'}`} style={`width:${fiiWidth}%`} />
+				</div>
+			</div>
+			<div>
+				<div class="flex justify-between text-xs text-muted">
+					<span>Domestic money (DII)</span>
+					<span class={`font-medium ${signTextClass(diiSign)}`}>{formatCrores(flows.dii)} {actionWord(diiSign)}</span>
+				</div>
+				<div class="mt-1 h-2 rounded-full bg-divider">
+					<div class={`h-2 rounded-full ${diiSign === 'negative' ? 'bg-negative' : 'bg-positive'}`} style={`width:${diiWidth}%`} />
+				</div>
+			</div>
+		</div>
+		<p class="mt-3 text-sm text-primary">
+			Net <strong class={signTextClass(netSign)}>{formatCrores(flows.net)}</strong> {netSign === 'negative' ? 'left' : 'entered'} the market{flows.extra ? ` · ${flows.extra}` : ''}
+		</p>
+		<p class="mt-1 text-sm text-muted">{flows.line}</p>
+	</section>
+)}

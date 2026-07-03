@@ -1,0 +1,41 @@
+---
+import type { Day } from '../../../content/schema';
+import AccentCard from '../AccentCard.astro';
+import { signOf, signTextClass } from '../../lib/sign';
+import { formatPct, arrowFor, trendArrow } from '../../lib/format';
+
+interface Props {
+	fever: Day['fever'];
+}
+
+const { fever } = Astro.props;
+const levels = ['Calm', 'Warm', 'Hot', 'Feverish'] as const;
+const activeIndex = fever ? levels.indexOf(fever.level) : -1;
+const cardSign = fever && fever.level === 'Calm' ? 'positive' : 'negative';
+const vixChangeSign = fever ? signOf(fever.vixChangePct) : 'neutral';
+---
+
+{fever && (
+	<div class="border-b border-divider py-6">
+	<AccentCard sign={cardSign}>
+		<div class="flex items-baseline justify-between">
+			<p class="text-xs uppercase tracking-wide text-muted">Market fever</p>
+			<p class="text-xs text-muted">
+				India VIX {fever.vix} {arrowFor(vixChangeSign)}{formatPct(fever.vixChangePct)}
+			</p>
+		</div>
+		<p class={`mt-2 text-2xl font-semibold ${signTextClass(cardSign)}`}>
+			{fever.level} <span class="text-sm font-normal text-muted">{fever.trend} {trendArrow(fever.trend)}</span>
+		</p>
+		<div class="mt-3 flex gap-1">
+			{levels.map((_, i) => (
+				<span class={`h-1.5 flex-1 rounded-full ${i <= activeIndex ? (cardSign === 'positive' ? 'bg-positive' : 'bg-negative') : 'bg-divider'}`} />
+			))}
+		</div>
+		<div class="mt-1.5 flex justify-between text-[10px] text-muted">
+			{levels.map((lvl) => <span>{lvl}</span>)}
+		</div>
+		<p class="mt-3 text-sm text-primary">{fever.note}</p>
+	</AccentCard>
+	</div>
+)}

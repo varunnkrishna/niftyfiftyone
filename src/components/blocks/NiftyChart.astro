@@ -1,0 +1,59 @@
+---
+import type { Day } from '../../../content/schema';
+import { buildChartGeometry } from '../../lib/chart';
+import { signOf, signTextClass } from '../../lib/sign';
+import { formatIndexValue, formatTime12h } from '../../lib/format';
+
+interface Props {
+	nifty: Day['nifty'];
+}
+
+const { nifty } = Astro.props;
+const geometry = nifty ? buildChartGeometry(nifty) : null;
+const sign = nifty ? signOf(nifty.changePct) : 'neutral';
+---
+
+{nifty && geometry && (
+	<section class="border-b border-divider py-6">
+		<p class="text-xs uppercase tracking-wide text-muted">The day in one line · Nifty 50</p>
+		<svg
+			viewBox={`0 0 ${geometry.width} ${geometry.height}`}
+			class="mt-3 h-56 w-full lg:h-72"
+			preserveAspectRatio="none"
+			role="img"
+			aria-label="Nifty 50 intraday chart"
+		>
+			<path d={geometry.areaPath} fill="currentColor" class="text-primary/5" stroke="none" />
+			<line
+				x1={geometry.padding.left}
+				y1={geometry.prevCloseY}
+				x2={geometry.width - geometry.padding.right}
+				y2={geometry.prevCloseY}
+				stroke="currentColor"
+				class="text-muted"
+				stroke-width="1"
+				stroke-dasharray="4 4"
+			/>
+			<path
+				d={geometry.linePath}
+				fill="none"
+				stroke="currentColor"
+				class="text-primary"
+				stroke-width="2.5"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			/>
+			<circle cx={geometry.openPoint.x} cy={geometry.openPoint.y} r="3" fill="none" stroke="currentColor" class="text-muted" stroke-width="1.5" />
+			<circle cx={geometry.highPoint.x} cy={geometry.highPoint.y} r="3" fill="none" stroke="currentColor" class="text-muted" stroke-width="1.5" />
+			<circle cx={geometry.closePoint.x} cy={geometry.closePoint.y} r="4" class={signTextClass(sign)} fill="currentColor" />
+		</svg>
+		<div class="mt-2 flex flex-wrap justify-between gap-x-4 gap-y-1 text-xs text-muted">
+			<span>Open <strong class="font-medium text-primary">{formatIndexValue(nifty.open)}</strong></span>
+			<span>
+				Day&rsquo;s high <strong class="font-medium text-primary">{formatIndexValue(nifty.dayHigh)}</strong> · {formatTime12h(nifty.dayHighTime)}
+			</span>
+			<span>Yesterday&rsquo;s close <strong class="font-medium text-primary">{formatIndexValue(nifty.prevClose)}</strong></span>
+			<span>Close <strong class={`font-medium ${signTextClass(sign)}`}>{formatIndexValue(nifty.close)}</strong></span>
+		</div>
+	</section>
+)}

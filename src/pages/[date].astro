@@ -1,0 +1,23 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DayPage from '../components/DayPage.astro';
+
+export async function getStaticPaths() {
+	const days = await getCollection('days');
+	return days.map((entry) => ({
+		params: { date: entry.id },
+		props: { day: entry.data },
+	}));
+}
+
+interface Props {
+	day: CollectionEntry<'days'>['data'];
+}
+
+const { day } = Astro.props;
+---
+
+<BaseLayout canonical={`/${day.date}/`}>
+	<DayPage day={day} />
+</BaseLayout>

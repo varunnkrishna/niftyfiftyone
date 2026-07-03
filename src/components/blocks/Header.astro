@@ -1,0 +1,33 @@
+---
+import type { Day } from '../../../content/schema';
+import { signOf, signTextClass } from '../../lib/sign';
+import { formatIndexValue, formatPct, formatSignedPts, arrowFor, formatTime12h, formatWeekday } from '../../lib/format';
+
+interface Props {
+	nifty: Day['nifty'];
+	date: Day['date'];
+}
+
+const { nifty, date } = Astro.props;
+const sign = nifty ? signOf(nifty.changePct) : 'neutral';
+---
+
+{nifty && (
+	<header class="flex items-start justify-between gap-4 border-b border-divider pb-6">
+		<div>
+			<p class="text-sm">
+				<span class="font-semibold text-primary">niftyfiftyone</span><span class="text-muted">.com</span>
+			</p>
+			<p class="mt-3 text-4xl font-semibold tabular-nums text-primary">
+				{formatIndexValue(nifty.close)}
+				<span class={`ml-2 text-xl align-middle ${signTextClass(sign)}`}>
+					{arrowFor(sign)}{formatPct(nifty.changePct)} ({formatSignedPts(nifty.changePts)})
+				</span>
+			</p>
+			<p class="mt-1 text-sm text-muted">Nifty 50 · today&rsquo;s close</p>
+		</div>
+		<p class="whitespace-nowrap text-sm text-muted">
+			{formatWeekday(date)} · closed {formatTime12h(nifty.closeTime)} IST
+		</p>
+	</header>
+)}

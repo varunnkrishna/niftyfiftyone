@@ -1,0 +1,24 @@
+---
+import type { Day } from '../../../content/schema';
+import AccentCard from '../AccentCard.astro';
+import type { Sign } from '../../lib/sign';
+
+interface Props {
+	yourTake: Day['yourTake'];
+	sign: Sign;
+}
+
+const { yourTake, sign } = Astro.props;
+---
+
+{yourTake && (
+	<div class="border-b border-divider py-6">
+		<AccentCard sign={sign}>
+			<p class="text-xs uppercase tracking-wide text-muted">Your take</p>
+			<p class="mt-3 font-serif text-lg leading-relaxed text-primary">
+				{yourTake.body} <strong>Today&rsquo;s takeaway: {yourTake.takeaway}</strong>
+			</p>
+			{yourTake.explainer && <p class="mt-3 text-xs text-muted">{yourTake.explainer}</p>}
+		</AccentCard>
+	</div>
+)}

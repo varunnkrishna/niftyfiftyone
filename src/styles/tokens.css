@@ -1,0 +1,34 @@
+/*
+ * Design tokens — the single source of truth for the editorial palette/type.
+ * Raw values live here as HSL triples; components never hardcode a color.
+ * Tune these once the live page is eyeballed against the mockup.
+ */
+:root {
+  --color-bg: 40 33% 97%;
+  --color-text-primary: 20 8% 12%;
+  --color-text-muted: 20 5% 45%;
+  --color-divider: 20 10% 88%;
+
+  --color-accent-positive: 142 30% 38%;
+  --color-accent-negative: 12 50% 48%;
+  --color-card-positive: 142 35% 94%;
+  --color-card-negative: 12 40% 95%;
+
+  --font-serif-value: Georgia, 'Times New Roman', serif;
+  --font-sans-value: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+@theme {
+  --color-background: hsl(var(--color-bg));
+  --color-primary: hsl(var(--color-text-primary));
+  --color-muted: hsl(var(--color-text-muted));
+  --color-divider: hsl(var(--color-divider));
+
+  --color-positive: hsl(var(--color-accent-positive));
+  --color-negative: hsl(var(--color-accent-negative));
+  --color-card-positive: hsl(var(--color-card-positive));
+  --color-card-negative: hsl(var(--color-card-negative));
+
+  --font-serif: var(--font-serif-value);
+  --font-sans: var(--font-sans-value);
+}

@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DayPage from '../components/DayPage.astro';
+
+const days = await getCollection('days');
+const latest = days.sort((a, b) => b.id.localeCompare(a.id))[0];
+---
+
+<BaseLayout canonical={`/${latest.id}/`}>
+	<DayPage day={latest.data} />
+</BaseLayout>

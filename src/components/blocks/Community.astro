@@ -1,0 +1,20 @@
+---
+// Phase 2 placeholder only. Always renders the empty state in Phase 0 —
+// never populated data, regardless of `community.enabled` (see design.md).
+const options = ['rode the trend', 'got trapped', 'stayed out', 'sold premium'];
+---
+
+<section class="border-b border-divider py-6">
+	<div class="flex items-center justify-between">
+		<p class="text-xs uppercase tracking-wide text-muted">The room · how today felt</p>
+		<span class="rounded-full bg-divider/60 px-2 py-0.5 text-[10px] uppercase tracking-wide text-muted">Coming soon</span>
+	</div>
+	<p class="mt-3 text-sm text-muted">One tap — how did your day feel?</p>
+	<div class="mt-3 flex flex-wrap gap-2">
+		{options.map((opt) => (
+			<span class="pointer-events-none rounded-full border border-divider px-3 py-1 text-xs text-muted select-none">{opt}</span>
+		))}
+	</div>
+	<p class="mt-4 text-center text-sm font-medium text-primary">Be the first to share how today felt.</p>
+	<p class="mt-1 text-center text-xs text-muted">One tap and an optional one-line note. The room&rsquo;s mood shows up here.</p>
+</section>

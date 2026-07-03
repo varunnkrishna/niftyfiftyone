@@ -1,0 +1,42 @@
+---
+import type { Day } from '../../../content/schema';
+
+interface Props {
+	news: Day['news'];
+}
+
+const { news } = Astro.props;
+
+function markerFor(impact: 'down' | 'watch' | 'up') {
+	if (impact === 'down') return { glyph: '▼', cls: 'text-negative' };
+	if (impact === 'up') return { glyph: '▲', cls: 'text-positive' };
+	return { glyph: '●', cls: 'text-muted' };
+}
+---
+
+{news.length > 0 && (
+	<section class="border-b border-divider py-6">
+		<p class="text-xs uppercase tracking-wide text-muted">News that moved the Nifty</p>
+		<ul class="mt-3 divide-y divide-divider">
+			{news.map((item) => {
+				const marker = markerFor(item.impact);
+				return (
+					<li>
+						<a
+							href={item.url}
+							target="_blank"
+							rel="noopener"
+							class="flex items-center justify-between gap-3 py-2.5 text-sm text-primary hover:opacity-80"
+						>
+							<span>{item.title}</span>
+							<span class="flex shrink-0 items-center gap-2 whitespace-nowrap text-xs text-muted">
+								{item.source}
+								<span class={marker.cls}>{marker.glyph}</span>
+							</span>
+						</a>
+					</li>
+				);
+			})}
+		</ul>
+	</section>
+)}

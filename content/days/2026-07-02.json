@@ -1,0 +1,93 @@
+{
+  "date": "2026-07-02",
+  "marketOpen": true,
+
+  "nifty": {
+    "close": 24350,
+    "changePct": 0.9,
+    "changePts": 215,
+    "prevClose": 24135,
+    "open": 24140,
+    "dayHigh": 24365,
+    "dayHighTime": "14:45",
+    "dayLow": 24120,
+    "closeTime": "15:30",
+    "intraday": [
+      { "t": "09:15", "p": 24140 },
+      { "t": "09:45", "p": 24120 },
+      { "t": "10:15", "p": 24160 },
+      { "t": "10:45", "p": 24200 },
+      { "t": "11:15", "p": 24230 },
+      { "t": "11:45", "p": 24260 },
+      { "t": "12:15", "p": 24280 },
+      { "t": "12:45", "p": 24300 },
+      { "t": "13:15", "p": 24320 },
+      { "t": "13:45", "p": 24340 },
+      { "t": "14:15", "p": 24355 },
+      { "t": "14:45", "p": 24365 },
+      { "t": "15:15", "p": 24355 },
+      { "t": "15:30", "p": 24350 }
+    ]
+  },
+
+  "oneLiner": "Nifty shrugged off a soft open and closed near the day's high — buyers showed up in the afternoon.",
+
+  "fever": {
+    "vix": 12.5,
+    "vixChangePct": -6,
+    "level": "Calm",
+    "trend": "falling",
+    "note": "Nerves easing — options are getting cheaper."
+  },
+
+  "flows": {
+    "fii": 1560,
+    "dii": 640,
+    "net": 2200,
+    "line": "Both foreign and local investors bought — a rare alignment.",
+    "extra": null
+  },
+
+  "usMarket": {
+    "dow": 0.5,
+    "nasdaq": 0.9,
+    "sp500": 0.6,
+    "line": "Wall Street closed higher on cooling inflation data, so India opened firm."
+  },
+
+  "news": [
+    {
+      "title": "RBI holds rates, signals confidence in growth",
+      "source": "Economic Times",
+      "url": "https://economictimes.indiatimes.com/markets",
+      "impact": "up",
+      "tag": "policy"
+    },
+    {
+      "title": "IT majors rally on strong US demand outlook",
+      "source": "Business Standard",
+      "url": "https://www.business-standard.com/markets",
+      "impact": "up",
+      "tag": "heavyweight"
+    },
+    {
+      "title": "Crude prices ease, easing inflation worries",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/markets/",
+      "impact": "up",
+      "tag": "markets"
+    }
+  ],
+
+  "yourTake": {
+    "body": "A soft open isn't a warning sign by itself. Buyers stepped in through the afternoon and pushed the index to its high into the close.",
+    "takeaway": "a strong close matters more than a weak open — watch how the index behaves in the final hour.",
+    "explainer": "New here? The final hour often shows where real conviction lies, since institutional flows tend to settle in by then."
+  },
+
+  "deskNote": null,
+
+  "closedInfo": null,
+
+  "community": { "enabled": false }
+}

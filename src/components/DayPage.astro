@@ -1,0 +1,13 @@
+---
+import type { Day } from '../../content/schema';
+import PageBody from './PageBody.astro';
+import MarketClosedPage from './MarketClosedPage.astro';
+
+interface Props {
+	day: Day;
+}
+
+const { day } = Astro.props;
+---
+
+{day.marketOpen ? <PageBody day={day} /> : <MarketClosedPage day={day} />}

@@ -1,0 +1,16 @@
+---
+import type { Day } from '../../../content/schema';
+
+interface Props {
+	deskNote: Day['deskNote'];
+}
+
+const { deskNote } = Astro.props;
+---
+
+{deskNote && (
+	<div class="border-b border-divider py-6">
+		<p class="text-xs uppercase tracking-wide text-muted">From the desk</p>
+		<p class="mt-2 text-sm text-primary">{deskNote}</p>
+	</div>
+)}
