@@ -28,15 +28,15 @@ Goal: the whole page and all its states, rendered from one hardcoded sample day.
 ## Phase 1 — The automated engine
 Goal: produce the day-JSON automatically each evening and publish, with the safety gate. This is the real product.
 
-- [ ] `pipeline/fetch/` — one fetcher per source (Nifty OHLC + intraday, India VIX, FII/DII, US market, news RSS) per `data-sources.md`. Cache raw responses per day. Keep keys in env.
-- [ ] Assembler — combine fetched data into the day-JSON shape (data fields only).
-- [ ] `pipeline/prompts/your-take.md` — the guarded prompt (facts confident, causation hedged, one takeaway, hard bans) per `design.md`.
-- [ ] AI step — call the Anthropic API with the assembled data + headline titles; parse strict JSON into `oneLiner` + `yourTake`.
-- [ ] `pipeline/safety-gate.ts` — implement every presence / sanity / language-lint / news-url check in `design.md`. Return either a validated JSON or a HOLD with reason.
-- [ ] Rule engine for `deskNote` (start with just the expiry-tomorrow rule) and `marketOpen` (holiday calendar + weekend).
-- [ ] `pipeline/run.ts` — the nightly entrypoint: fetch → assemble → AI → safety gate → on pass write `content/days/YYYY-MM-DD.json`, commit, push; on HOLD, alert and do nothing.
-- [ ] Wire n8n: schedule `run.ts` for the evening (late enough for FII/DII where possible); route HOLD alerts to the owner (email/Telegram).
-- [ ] Confirm Cloudflare Pages auto-deploys on the pipeline's push.
+- [x] `pipeline/fetch/` — one fetcher per source (Nifty OHLC + intraday, India VIX, FII/DII, US market, news RSS) per `data-sources.md`. Cache raw responses per day. Keep keys in env.
+- [x] Assembler — combine fetched data into the day-JSON shape (data fields only).
+- [x] `pipeline/prompts/your-take.md` — the guarded prompt (facts confident, causation hedged, one takeaway, hard bans) per `design.md`.
+- [x] AI step — call the Anthropic API with the assembled data + headline titles; parse strict JSON into `oneLiner` + `yourTake`. (Code complete and type-checked; not yet exercised against a real API key — see note below.)
+- [x] `pipeline/safety-gate.ts` — implement every presence / sanity / language-lint / news-url check in `design.md`. Return either a validated JSON or a HOLD with reason.
+- [x] Rule engine for `deskNote` (start with just the expiry-tomorrow rule) and `marketOpen` (holiday calendar + weekend).
+- [x] `pipeline/run.ts` — the nightly entrypoint: fetch → assemble → AI → safety gate → on pass write `content/days/YYYY-MM-DD.json`, commit, push; on HOLD, alert and do nothing.
+- [ ] Wire n8n: schedule `run.ts` for the evening (late enough for FII/DII where possible); route HOLD alerts to the owner (email/Telegram). Setup checklist written in `docs/n8n-setup.md` — actual n8n wiring is the owner's action.
+- [ ] Confirm Cloudflare Pages auto-deploys on the pipeline's push. Not yet confirmed with a real automated commit.
 
 **Acceptance criteria (Phase 1):**
 - Running `run.ts` for a real trading day produces a correct, published page with zero manual steps.

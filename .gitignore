@@ -1,5 +1,9 @@
 # build output
 dist/
+
+# pipeline raw response cache (per-day, regenerable)
+pipeline/cache/*
+!pipeline/cache/.gitkeep
 # generated types
 .astro/
 
