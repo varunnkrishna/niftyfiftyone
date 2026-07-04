@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, execSync } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { assembleDay } from './assemble';
@@ -6,7 +6,8 @@ import { draftYourTake } from './ai-draft';
 import { applySafetyGate } from './safety-gate';
 import { daySchema } from '../content/schema';
 
-const DAYS_DIR = path.join(import.meta.dirname, '..', 'content', 'days');
+const REPO_ROOT = path.join(import.meta.dirname, '..');
+const DAYS_DIR = path.join(REPO_ROOT, 'content', 'days');
 const IST_OFFSET_MIN = 5 * 60 + 30;
 
 function todayIST(): string {
@@ -29,9 +30,20 @@ function hold(reason: string): never {
   process.exit(1);
 }
 
+/** A dirty checkout risks `git commit`/`git push` sweeping up unrelated changes
+ * on the nightly host. Fail fast, before doing any fetch/AI work. */
+function assertCleanWorkingTree(): void {
+  const output = execSync('git status --porcelain', { cwd: REPO_ROOT }).toString();
+  if (output.trim().length > 0) {
+    hold(`working tree is not clean, refusing to commit/push:\n${output}`);
+  }
+}
+
 async function main() {
   const { date, dryRun } = parseArgs(process.argv.slice(2));
   console.log(`Running pipeline for ${date}${dryRun ? ' (dry run)' : ''}`);
+
+  if (!dryRun) assertCleanWorkingTree();
 
   const assembled = await assembleDay(date);
 
@@ -75,10 +87,11 @@ async function main() {
   await writeFile(filePath, JSON.stringify(day, null, 2) + '\n');
   console.log(`Wrote ${filePath}`);
 
-  const relPath = path.relative(path.join(import.meta.dirname, '..'), filePath);
-  execFileSync('git', ['add', relPath], { stdio: 'inherit' });
-  execFileSync('git', ['commit', '-m', `Publish ${date}`], { stdio: 'inherit' });
-  execFileSync('git', ['push'], { stdio: 'inherit' });
+  const relPath = path.relative(REPO_ROOT, filePath);
+  const gitOpts = { cwd: REPO_ROOT, stdio: 'inherit' as const };
+  execFileSync('git', ['add', relPath], gitOpts);
+  execFileSync('git', ['commit', '-m', `Publish ${date}`], gitOpts);
+  execFileSync('git', ['push', 'origin', 'HEAD'], gitOpts);
   console.log(`Committed and pushed ${date}`);
 }
 
