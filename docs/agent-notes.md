@@ -2,7 +2,7 @@
 
 For any agent (or human) picking this project up. Read `CLAUDE.md` first for the golden rules; this file is the honest status report: what's verified, what isn't, and the traps.
 
-Last updated: 2026-07-04 (after Phase 1 pipeline build).
+Last updated: 2026-07-04 (Phase 1 pipeline build + dirty-checkout hardening fix).
 
 ## Where we are
 
@@ -60,7 +60,7 @@ npm run pipeline                             # real run: writes content/days/<da
 
 7. **News sources are effectively two feeds.** Of the configured RSS feeds (`fetch/news.ts`), Economic Times and Livemint work; Moneycontrol's feed is stale (last item 2024 — the 30-hour freshness filter correctly excludes it, so it contributes nothing); Business Standard returns 403 and Reuters' public RSS is dead, so neither is configured. If ET or Livemint change their feed URLs, the news block will quietly shrink or vanish (non-fatal by design).
 
-8. **`run.ts` pushes to whatever branch is checked out.** The nightly host must have: a clean checkout of `main`, git identity configured, push credentials on the remote, and no uncommitted changes (a dirty tree will make the `git add/commit` step commit unrelated files — it stages only the day file, but be aware `git push` pushes the whole branch).
+8. ~~`run.ts` pushes to whatever branch is checked out~~ **Fixed 2026-07-04.** `run.ts` now refuses to run (HOLDs) if `git status --porcelain` is non-empty at startup, before any fetch/AI work — a dirty nightly-host checkout can no longer get swept into the pipeline's commit. Git calls also now pass an explicit `cwd` (repo root) and push to `origin HEAD` explicitly rather than assuming the process's cwd and current branch tracking. The nightly host still needs: a clean checkout of `main`, git identity configured, and push credentials on the remote.
 
 9. **The AI model/prompt contract:** only `oneLiner` and `yourTake.{body,takeaway,explainer}` are AI-generated. Everything else (fever note, flows line, US market line) is deterministic template copy in `assemble.ts`. If tone tuning is requested, the levers are `pipeline/prompts/your-take.md` (AI fields) and the small copy functions in `assemble.ts` (everything else) — don't add new AI-generated fields without extending the safety gate.
 
